@@ -1,4 +1,4 @@
-FROM golang:1.25-alpine AS builder
+FROM golang:1.26.10-alpine AS builder
 WORKDIR /app
 
 ENV GOPROXY=https://goproxy.cn,direct
@@ -11,10 +11,10 @@ COPY . .
 
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o /easy-qfnu-kjs .
 
-FROM alpine:3.20
+FROM alpine:3.23
 WORKDIR /app
 
-RUN apk add --no-cache su-exec \
+RUN apk add --no-cache su-exec ca-certificates \
     && adduser -D app \
     && mkdir -p /app/data /app/logs \
     && chown -R app:app /app

@@ -5,10 +5,10 @@ silent: true
 
 vars:
   COMPOSE: docker compose
-  HOST: '{{default "n100" .HOST}}'
+  HOST: '{{default "thinkpad" .HOST}}'
   PORT: '{{default "22" .PORT}}'
-  USER: '{{default "root" .USER}}'
-  DIR: '{{default "/opt/easy-qfnu-kjs" .DIR}}'
+  USER: '{{default "w1ndys" .USER}}'
+  DIR: '{{default "/home/w1ndys/services/easy-qfnu-kjs" .DIR}}'
 
 tasks:
   default:
@@ -22,8 +22,8 @@ tasks:
         printf "  task backend-dev     启动后端开发服务\n"
         printf "  task frontend-dev    启动前端开发服务\n"
         printf "\n运维命令:\n"
-        printf "  task deploy          一键部署 (默认: HOST=n100 PORT=22 USER=root DIR=/opt/easy-qfnu-kjs)\n"
-        printf "  task deploy HOST=1.2.3.4 PORT=22 USER=root DIR=/srv/app   覆盖默认参数\n"
+        printf "  task deploy          一键部署 (默认: HOST=thinkpad PORT=22 USER=w1ndys DIR=/home/w1ndys/services/easy-qfnu-kjs)\n"
+        printf "  task deploy HOST=1.2.3.4 PORT=22 USER=w1ndys DIR=/srv/app   覆盖默认参数\n"
 
   env-init:
     desc: 初始化本地环境变量文件
